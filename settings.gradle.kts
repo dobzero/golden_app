@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Timesog"
+rootProject.name = "Golden"
 include(":app")

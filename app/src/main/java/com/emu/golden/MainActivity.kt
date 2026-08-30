@@ -1,8 +1,8 @@
-package com.emu.timesog
+package com.emu.golden
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import com.emu.timesog.databinding.ActivityMainBinding
+import com.emu.golden.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
 
@@ -20,7 +20,7 @@ class MainActivity : AppCompatActivity() {
     external fun stringFromJNI(): String
     companion object {
         init {
-            System.loadLibrary("timesog")
+            System.loadLibrary("golden")
         }
     }
 }

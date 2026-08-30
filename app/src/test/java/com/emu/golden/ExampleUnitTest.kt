@@ -1,4 +1,4 @@
-package com.emu.timesog
+package com.emu.golden
 
 import org.junit.Test
 

@@ -1,7 +1,7 @@
 
 cmake_minimum_required(VERSION 4.0)
-project(timesog)
+project(golden)
 
-add_library(${CMAKE_PROJECT_NAME} SHARED native-lib.cpp)
+add_library(golden MODULE native-lib.cpp)
 
-target_link_libraries(${CMAKE_PROJECT_NAME} android log)
+target_link_libraries(golden PRIVATE android log)

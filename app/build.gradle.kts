@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.emu.timesog"
+    namespace = "com.emu.golden"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -11,13 +11,14 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.emu.timesog"
+        applicationId = "com.emu.golden"
         minSdk = 33
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        @Suppress("UnstableApiUsage")
         externalNativeBuild {
             cmake {
                 cppFlags += "-std=c++20"
