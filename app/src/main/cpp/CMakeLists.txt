@@ -4,10 +4,12 @@ project(golden)
 
 add_library(golden MODULE
         core/types.h
-        devices/device_impl.cpp
-        devices/device_impl.h
-        devices/device_loader.cpp
-        devices/device_loader.h
+        systems/emulated_system.cpp
+        systems/emulated_system.h
+        systems/system_loader.cpp
+        systems/system_loader.h
+        systems/ios4/ios_4_core.cpp
+        systems/ios4/ios_4_core.h
 
         native-lib.cpp)
 

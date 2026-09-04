@@ -2,11 +2,13 @@
 #include <string>
 #include <android/log.h>
 
-#include "devices/device_loader.h"
+#include "systems/ios4/ios_4_core.h"
+#include "systems/system_loader.h"
+
 extern "C" JNIEXPORT jint
 JNI_OnLoad(JavaVM *vm, void *unused) {
-    auto device = golden::devices::DeviceLoader::get_eligible_device_for_load(3);
-    __android_log_print(ANDROID_LOG_WARN, "GOLDEN", "loaded device named: %s\n", device->device_name());
+    auto eligible_system = golden::systems::System_Loader::get_eligible_device_for_load(3);
+    __android_log_print(ANDROID_LOG_WARN, "golden", "system name %s loaded\n", eligible_system->system_name());
     return JNI_VERSION_1_6;
 }
 

@@ -11,6 +11,10 @@ android {
     }
 
     defaultConfig {
+        ndk {
+            abiFilters.add("arm64-v8a")
+        }
+
         applicationId = "com.emu.golden"
         minSdk = 33
         targetSdk = 36

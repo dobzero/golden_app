@@ -1,10 +1,11 @@
-#include "device_loader.h"
+#include "system_loader.h"
+#include "ios4/ios_4_core.h"
 
 #include <unistd.h>
 #include <fcntl.h>
 #include <span>
 
-namespace golden::devices {
+namespace golden::systems {
 class FileDescriptorReader {
 public:
     FileDescriptorReader(i32 fd_readable) : m_fd(fd_readable) {}
@@ -20,15 +21,16 @@ private:
     }
     i32 m_fd;
 };
-
-std::shared_ptr<DeviceImpl> DeviceLoader::get_eligible_device_for_load(i32 fd) {
+std::shared_ptr<Emulated_System> System_Loader::get_eligible_device_for_load(i32 fd) {
 
     std::array<uint8_t, 100> test_buffer{};
 
     FileDescriptorReader fd_reader(fd);
     if (!fd_reader.read_range(std::span{test_buffer.begin(), test_buffer.end()}))
         return nullptr;
+    if (test_buffer[0]=='P'||test_buffer[1]=='K'||test_buffer[2]=='G')
+        return std::make_shared<ios4::iOS_4_Core>();
 
-    return std::make_shared<DeviceImpl>();
+    return nullptr;
 }
 }
