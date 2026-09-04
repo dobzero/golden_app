@@ -8,7 +8,8 @@
 extern "C" JNIEXPORT jint
 JNI_OnLoad(JavaVM *vm, void *unused) {
     auto eligible_system = golden::systems::System_Loader::get_eligible_device_for_load(3);
-    __android_log_print(ANDROID_LOG_WARN, "golden", "system name %s loaded\n", eligible_system->system_name());
+    if (eligible_system)
+        __android_log_print(ANDROID_LOG_WARN, "golden", "system name %s loaded\n", eligible_system->system_name());
     return JNI_VERSION_1_6;
 }
 
